@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <meta name="apple-itunes-app" content="app-id=6743647253">
+    <title>つづく家計簿 - 割り勘の招待</title>
+    <style>
+        :root {
+            --bg: #ffffff;
+            --text: #1c1c1e;
+            --sub: #6e6e73;
+            --box: #f2f2f7;
+            --accent: #007aff;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #000000;
+                --text: #f2f2f7;
+                --sub: #a1a1a6;
+                --box: #1c1c1e;
+                --accent: #0a84ff;
+            }
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 32px 16px;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        h1 {
+            font-size: 22px;
+            margin: 0 0 8px;
+        }
+
+        p {
+            margin: 0 0 16px;
+            color: var(--sub);
+        }
+
+        .code {
+            font: 700 28px/1.2 ui-monospace, "SF Mono", Menlo, monospace;
+            letter-spacing: 0.04em;
+            text-align: center;
+            background: var(--box);
+            border-radius: 12px;
+            padding: 16px;
+            margin: 24px 0 8px;
+        }
+
+        .button {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            text-align: center;
+            font-size: 17px;
+            font-weight: 600;
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            margin-top: 12px;
+            text-decoration: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .primary {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        .secondary {
+            background: var(--box);
+            color: var(--text);
+        }
+
+        ol {
+            color: var(--sub);
+            padding-left: 20px;
+            margin: 32px 0 0;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+    <main id="invite" hidden>
+        <h1>割り勘に招待されています</h1>
+        <p>「つづく家計簿」でペアを組むと、割り勘にした支出を共有して、月ごとの精算額が出ます。</p>
+
+        <div class="code" id="code" aria-label="招待コード"></div>
+        <button class="button secondary" id="copy" type="button">コードをコピー</button>
+
+        <a class="button primary" id="open">アプリで開く</a>
+        <a class="button secondary" href="https://apps.apple.com/jp/app/id6743647253">App Store でアプリを入れる</a>
+
+        <ol>
+            <li>アプリが入っていれば「アプリで開く」を押すと、参加の画面が開きます。</li>
+            <li>入っていなければ、App Store で入れてから、このページに戻って「アプリで開く」を押してください。</li>
+            <li>参加にはログイン（Apple または Google）が必要です。</li>
+            <li>開けないときは、アプリの 設定 &gt; 割り勘 &gt;「招待コードで参加」に上のコードを入力してください。</li>
+        </ol>
+    </main>
+
+    <main id="invalid" hidden>
+        <h1>招待リンクが正しくありません</h1>
+        <p>送ってもらったリンクを、もう一度そのまま開いてください。</p>
+        <a class="button secondary" href="https://apps.apple.com/jp/app/id6743647253">App Store でアプリを見る</a>
+    </main>
+
+    <script>
+        (function () {
+            // #c=ABCD-EFGH-JK（古いリンク用に ?c= も見る）。英数字だけを取り出し、10桁か古い6桁だけ受け付ける
+            var params = new URLSearchParams(location.hash.slice(1));
+            var raw = params.get('c') || new URLSearchParams(location.search).get('c') || '';
+            var plain = raw.toUpperCase().replace(/[^A-Z0-9]/g, '');
+            if (plain.length !== 10 && plain.length !== 6) {
+                document.getElementById('invalid').hidden = false;
+                return;
+            }
+            var formatted = plain.match(/.{1,4}/g).join('-');
+            document.getElementById('code').textContent = formatted;
+            document.getElementById('open').href = 'tsuzukukakeibo://invite?c=' + plain;
+            document.getElementById('invite').hidden = false;
+
+            var copyButton = document.getElementById('copy');
+            copyButton.addEventListener('click', function () {
+                if (!navigator.clipboard) return;
+                navigator.clipboard.writeText(formatted).then(function () {
+                    copyButton.textContent = 'コピーしました';
+                    setTimeout(function () { copyButton.textContent = 'コードをコピー'; }, 1500);
+                });
+            });
+        })();
+    </script>
+</body>
+
+</html>

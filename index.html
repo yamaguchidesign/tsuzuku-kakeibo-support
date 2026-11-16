@@ -91,17 +91,23 @@
         <li>iPhone・iPad では、App Store の検索広告（Apple Ads）を見てインストールしたかどうかを、Apple の AdServices を使ってインストールごとに一度だけ確認し、広告から来たかどうかと、その広告のキャンペーン・広告グループ・キーワードの番号を上記の集計に加えます。広告の効果を測るためで、確認には端末が作る使い捨ての値を Apple に送るだけです。</li>
     </ul>
 
+    <h3>2.8 アプリが落ちたときの記録（App Store からインストールした場合）</h3>
+    <ul>
+        <li>アプリが落ちた原因を調べて直すため、Google の Firebase Crashlytics を使って、アプリが落ちたときの記録を送ります：落ちた場所（プログラムのどの部分か）、端末の種類・OS のバージョン・アプリのバージョン、空きメモリ・空き容量などの端末の状態、落ちた日時、アプリごとに割り当てられる識別子。</li>
+        <li>金額・項目名・メモなどの家計簿の中身と、メールアドレス・名前などのアカウントの情報は送りません。ログインしているアカウントと結び付けることもしません。</li>
+    </ul>
+
     <h2>3. データの保存と同期</h2>
     <ul>
         <li>データは端末内（UserDefaults）に保存されます。</li>
         <li>ログイン時（Google / Apple）は、データはGoogleのクラウドサービス（Firebase / Firestore）に同期され、複数端末で利用できます。</li>
-        <li>ログインをスキップして利用する場合は、家計簿のデータは端末内のみに保存され、外部には送信されません（2.7 のアプリの使われ方の集計は行います）。</li>
+        <li>ログインをスキップして利用する場合は、家計簿のデータは端末内のみに保存され、外部には送信されません（2.7 のアプリの使われ方の集計と、2.8 のアプリが落ちたときの記録は行います）。</li>
     </ul>
 
     <h2>4. 外部サービスとの通信</h2>
     <p>本アプリは、以下の目的で外部サーバーと通信します。</p>
     <ul>
-        <li><strong>Firebase（Google）</strong>：認証（Google / Appleログイン）、データの同期・保存、アプリの使われ方の集計（Firebase Analytics）</li>
+        <li><strong>Firebase（Google）</strong>：認証（Google / Appleログイン）、データの同期・保存、アプリの使われ方の集計（Firebase Analytics）、アプリが落ちたときの記録（Firebase Crashlytics）</li>
         <li><strong>Apple（Sign in with Apple）</strong>：認証</li>
         <li><strong>Apple（App Store）</strong>：有料プランの購入・復元・利用状態の確認</li>
         <li><strong>Google Favicons API</strong>：サブスクリプション画面でのサービスアイコン表示</li>
